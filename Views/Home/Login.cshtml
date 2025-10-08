@@ -1,0 +1,104 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>webapplication</title>
+    <link rel="stylesheet" href="~/css/auth.css" />
+</head>
+<body>
+
+<div class="container">
+    <div class="spinner" id="loadingSpinner"></div>
+
+
+    <!-- Login Form -->
+
+
+    <form id="loginForm" method="post" asp-action="Auth">
+        <h2>Login</h2>
+    
+        <input type="text" name="UsernameOrEmail" placeholder="Email or Username" required />
+        <input type="password" name="Password" placeholder="Password" required />
+        <input type="hidden" name="ActionType" value="Login" />
+        <button type="submit">Login</button>
+        <div class="link">
+            <a href="#" onclick="showForm('forgotPasswordForm')">Forgot Password?</a><br>
+            <a href="#" onclick="showForm('signupForm')">Don’t have an account? Sign up</a>
+        </div>
+    </form>
+
+    <!-- Signup Form -->
+    <form id="signupForm" method="post" asp-action="Auth" class="hidden">
+        <h2>Sign Up</h2>
+       
+        <input type="text" name="FullName" placeholder="Full Name" required />
+        <input type="text" name="Username" placeholder="Username" required />
+        <select name="AccountType" onchange="toggleCompanyField()">
+            <option value="individual">Individual</option>
+            <option value="company">Company</option>
+        </select>
+        <input type="text" name="CompanyName" class="hidden" placeholder="Company Name" />
+        <input type="email" name="Email" placeholder="Email" required />
+        <select name="Country" required>
+            <option value="">Select Country</option>
+            <option value="+1">USA (+1)</option>
+            <option value="+44">UK (+44)</option>
+            <option value="+91">India (+91)</option>
+            <option value="+254">Kenya (+254)</option>
+        </select>
+        <input type="tel" name="Phone" placeholder="Phone Number" required />
+        <input type="password" name="Password" placeholder="Password" required />
+        <input type="hidden" name="ActionType" value="SignUp" />
+        <button type="submit">Sign Up</button>
+        <div class="link">
+            <a href="#" onclick="showForm('loginForm'); return false;">Already have an account? Login</a>
+        </div>
+    </form>
+
+    <!-- Forgot Password Form -->
+    <form id="forgotPasswordForm" method="post" asp-action="Auth" class="hidden">
+        <h2>Forgot Password</h2>   
+        <input type="email" name="Email" placeholder="Enter your email" required />
+        <input type="hidden" name="ActionType" value="Forgot" />
+        <button type="submit">Send Reset Link</button>
+        <div class="link">
+            <a href="#" onclick="showForm('loginForm'); return false;">Back to Login</a>
+            
+        </div>
+    </form>
+
+
+
+    <div id="toast-container"></div>
+
+
+
+    <script src="~/js/AuthPro.js"></script>
+</div>
+
+
+
+<script>
+    function showToast(message) {
+        const toastContainer = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.classList.add('toast');
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000000);
+    }
+
+    // Render toast if TempData is set
+    @if (TempData["ToastMessage"] != null)
+    {
+                <text>
+                    showToast("@TempData["ToastMessage"]");
+                </text>
+    }
+</script>
+</body>
+</html>

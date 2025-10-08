@@ -1,0 +1,27 @@
+# ASP.NET build files
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS / Rider / build artifacts
+.vs/
+.idea/
+*.log
+
+# Secrets and local config
+appsettings.Development.json
+.env
+docker-compose.override.yml
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Docker
+*.pid
+Dockerfile.*
+!Dockerfile
+docker-compose*

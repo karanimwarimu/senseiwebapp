@@ -1,0 +1,17 @@
+﻿
+
+<link rel="stylesheet" href="~/css/auth.css" />
+
+<!-- Dummy Page -->
+<div id="dummyPage" >
+    <h2>Welcome @Model.UserName</h2>
+    <p>@TempData["Message"]</p>
+
+
+    <a asp-action="Logout" asp-controller="Home" class="button"> Logout </a>
+    <a asp-action="Continue" asp-controller="Home" class="button"> Continue </a>
+    <a asp-action="Review" asp-controller="Home" class="button"> Leave a Review </a>
+
+</div>
+
+<script src="~/js/auth.js"></script>

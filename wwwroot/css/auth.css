@@ -1,0 +1,190 @@
+﻿:root {
+    --dark-blue-purple: #1a1a2e;
+    --nude: #e8e4e1;
+    --transparent-bg: rgba(255, 255, 255, 0.1);
+    --purple-accent: #6c63ff;
+    --toast-success: #4caf50;
+    --toast-text: #fff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle, #332f48, #1a1a2e);
+    color: var(--nude);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.container {
+    background: var(--transparent-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+    width: 400px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+h2 {
+    text-align: center;
+    color: var(--nude);
+    margin-bottom: 20px;
+    animation: slideInDown 0.8s ease-out;
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+input, select {
+    background: var(--transparent-bg);
+    color: var(--nude);
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+    input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    input:focus, select:focus {
+        outline: none;
+        border-color: var(--purple-accent);
+        box-shadow: 0 0 5px rgba(108, 99, 255, 0.5);
+    }
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0 10px;
+    background: var(--purple-accent);
+    color: var(--nude);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+ button:hover{
+        background: #5a54d1;
+        transform: translateY(-2px);
+    }
+
+a.button {
+    display: block; /* makes <a> act like a button */
+    text-align: center; /* center the text */
+    text-decoration: none; /* remove underline */
+    width: 100%; /* full width */
+    padding: 12px;
+    margin: 15px 0 10px;
+    background: var(--purple-accent);
+    color: var(--nude);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+    /* Hover effect */
+    a.button:hover {
+        background: #5a54d1;
+        transform: translateY(-2px);
+    }
+
+
+.link {
+    text-align: center;
+    margin-top: 20px;
+    animation: slideInUp 0.8s ease-out;
+}
+
+    .link a {
+        color: var(--purple-accent);
+        text-decoration: none;
+        transition: color 0.3s ease;
+        font-size: 14px;
+    }
+
+        .link a:hover {
+            color: #7f78e0;
+            text-decoration: underline;
+        }
+
+.hidden {
+    display: none;
+}
+
+/* Toast Notification */
+#toast-container {
+    position: fixed;
+    top: 20px; /* top instead of bottom */
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+}
+
+.toast {
+    background-color: var(--toast-success);
+    color: var(--toast-text);
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    animation: slideInRight 4.5s ease-out, fadeOut 4.5s 3s forwards;
+    opacity: 1; /* default visible */
+}
+
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}

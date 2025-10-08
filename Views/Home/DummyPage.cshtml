@@ -1,0 +1,212 @@
+﻿@model WebLogin.Models.UserModel
+
+@{
+	Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>webapplication</title>
+    <link rel="stylesheet" href="~/css/dummy.css" />
+</head>
+<body>
+
+<!-- Landing Page Header -->
+<div class="header">
+    <div class="logo">MK2.1</div>
+    <div class="utility-bar">
+        <button onclick="showLoginModal()" class="button">Switch Account </button>       
+        <a asp-action="LogOut" asp-controller="Home" class="button"> LogOut</a>
+       
+        <div class="theme-toggle-container" onclick="toggleTheme()">
+            <span class="moon-icon">🌙</span>
+            <div class="theme-toggle-switch" id="themeSwitch"></div>
+            <span class="sun-icon">☀️</span>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Landing Section -->
+<div class="main-content">
+    <div class="landing-section">
+        <div class="profile-section">
+            <h2>Welcome  @ViewBag.UserName </h2>
+            <img src="@Html.Raw(ViewBag.ProfilePic)" alt="Profile Picture" class="profile-pic">
+           
+
+        </div>
+
+        <div class="dashboard-actions">
+                <a asp-action="EditProfile" asp-controller="Admin" class="button"> Edit Profile </a>
+                <a asp-action="ManageAcc" asp-controller="Admin" class="button"> Manage Account  </a>
+            <button onclick="showMessage('My Space  clicked! (not available for now )')"> My Space </button>
+        </div>
+    </div>
+
+    <div class="landing-section" style="margin-top: 20px;">
+        <div class="dashboard-actions">
+            <button onclick="showMessage('File Uploader clicked!(feature not available)')">File Uploader</button>
+            <button onclick="showMessage('Custom Assistant clicked! (feature not yet available)')">Custom Assistant</button>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+    <div class="features-section">
+        <h3>Explore Our Microservices</h3>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h4>Automated Workflows</h4>
+                <p>Optimize business operations with intelligent automation pipelines designed to handle complex backend processes effortlessly.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Authentication Systems</h4>
+                <p>Secure and scalable authentication built with modern identity protocols, ensuring safe and smooth user access management.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Bulk Messaging API</h4>
+                <p>Send and manage SMS campaigns or notifications at scale through our reliable and fast bulk messaging microservice.</p>
+            </div>
+            <div class="feature-card">
+                <h4>AI Virtual Assistants</h4>
+                <p>Integrate intelligent virtual assistants to automate customer support, scheduling, and internal operations using AI models.</p>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <h4>RAG Pipelines</h4>
+                <p>Enhance knowledge-based systems with Retrieval-Augmented Generation pipelines for smarter and context-aware AI responses.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Legacy to Modern Migration</h4>
+                <p>Transform legacy systems into scalable, cloud-ready microservices while maintaining data integrity and performance.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Cloud Infrastructure</h4>
+                <p>Deploy and scale your services seamlessly on secure cloud environments optimized for performance and reliability.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Analytics & Monitoring</h4>
+                <p>Gain real-time visibility into your backend operations with advanced analytics and system health monitoring dashboards.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="ceo-section">
+        <div class="ceo-card">
+            <img src="~/css/cut/user.png" alt="Ian Karani" class="ceo-avatar">
+
+            <div class="ceo-info">
+                <h3>Ian Karani</h3>
+                <h5>Backend Engineer & Systems Architect</h5>
+                <p>
+                    Specialized in automated workflows, authentication systems, bulk SMS platforms,
+                    RAG pipelines, AI virtual assistants, and legacy-to-modern system migration.
+                    Currently focused on integrating AI automations and microservices into
+                    existing infrastructures while offering expert consulting services.
+                </p>
+
+                <div class="ceo-links">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ianmwarimu4@gmail.com" target="_blank"><i class="fa-solid fa-envelope"></i> Email</a>
+                    <a href="https://github.com/karanimwarimu" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+                    <a href="https://karanimwarimu.github.io/karaniportfolio/" target="_blank"><i class="fa-solid fa-globe"></i> Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<!-- Footer Sections -->
+<div class="footer-sections">
+    <div class="section-card">
+        <h3>About Us</h3>
+        <p>We are a team of visionary builders crafting next-generation digital experiences. Our platform is designed to be intuitive, secure, and seamlessly integrated into your workflow, empowering you to achieve more with less.</p>
+    </div>
+    <div class="section-card">
+        <h3>Contact</h3>
+        <p>Have questions? Reach out to our support team at <a href="IANMWARIMU4@GMAIL.COM">SENSEILTD</a> or call us at +254 759711993. We are here to help!</p>
+    </div>
+</div>
+
+<!-- Login/Signup Modal -->
+<div id="authModal" class="modal">
+    <div class="modal-container">
+        <span class="modal-close" onclick="closeAuthModal()">&times;</span>
+
+        <!-- Login Form -->
+            <form id="loginForm" asp-action="SwitchAccount" asp-controller="Home" method="post">
+            <h2>Login</h2>
+            <input type="text" id="loginUsername" name="UsernameOrEmail" placeholder="Email or Username" required />
+            <input type="password" id="loginPassword" name ="Password" placeholder="Password" required />
+            <button type="submit">Login</button>
+                <a asp-action="SwitchAccount" asp-controller="Home"> bag</a>
+            <div class="link">
+                <a href="#" onclick="showForm('forgotPasswordForm'); return false;">Forgot Password?</a><br />
+                <a href="#" onclick="showForm('signupForm'); return false;">Don’t have an account? Sign up</a>
+            </div>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signupForm" class="hidden">
+            <h2>Sign Up</h2>
+            <input type="text" id="fullName" placeholder="Full Name" required />
+            <input type="text" id="username" placeholder="Username" required />
+            <select id="accountType" onchange="toggleCompanyField()">
+                <option value="individual">Individual</option>
+                <option value="company">Company</option>
+            </select>
+            <input type="text" id="companyName" class="hidden" placeholder="Company Name" />
+            <input type="email" id="email" placeholder="Email" required />
+            <select id="country" required>
+                <option value="">Select Country</option>
+                <option value="+1">USA (+1)</option>
+                <option value="+44">UK (+44)</option>
+                <option value="+91">India (+91)</option>
+            </select>
+            <input type="tel" id="phone" placeholder="Phone Number" required />
+            <input type="password" id="password" placeholder="Password" required />
+            <button type="submit">Sign Up</button>
+            <div class="link">
+                <a href="#" onclick="showForm('loginForm'); return false;">Already have an account? Login</a>
+            </div>
+        </form>
+
+        <!-- Forgot Password Form -->
+        <form id="forgotPasswordForm" class="hidden">
+            <h2>Forgot Password</h2>
+            <input type="email" id="forgotEmail" placeholder="Enter your email" required />
+            <button type="submit">Send Reset Link</button>
+            <div class="link">
+                <a href="#" onclick="showForm('loginForm'); return false;">Back to Login</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Virtual Assistant -->
+<div class="assistant-toggle" onclick="toggleAssistant()">🤖</div>
+<div id="virtualAssistant" class="virtual-assistant">
+    <div class="chat-header">
+        <span>Virtual Assistant</span>
+        <span class="modal-close" onclick="toggleAssistant()">&times;</span>
+    </div>
+    <div id="chatBox" class="chat-box">
+        <div class="assistant-message">Hello! I'm JARVIS :) your virtual assistant. How can I help you?</div>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Type your message..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+
+    <script src="~/js/dummy.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+</body>
+</html>
+

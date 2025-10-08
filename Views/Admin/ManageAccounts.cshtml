@@ -1,0 +1,128 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/ManageAccounts.css" />
+    <title>Manage Accounts</title>
+    <style>
+       
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="message-bar"></div>
+
+    <div class="container">
+        <header class="header">
+            <span class="logo">MK2.1</span>
+            <nav class="nav">
+                <a href="#" id="switch-account-btn">Switch Account</a>
+                <a href="#" id="log-out-btn">Log Out</a>
+            </nav>
+        </header>
+
+        <!-- Page 1: Select User List -->
+        <div id="user-list-page" class="content">
+            <h1 class="title">Manage Accounts</h1>
+
+            <div class="user-info">
+                <p>Company: @ViewBag.Company</p>
+                <p>Branch: Main Branch</p>
+                <p id="admin-user-id" class="user-id"> User : @ViewBag.UserName</p>
+            </div>
+
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Active</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="user-list-body">
+                    <!-- User rows will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+
+            <button id="add-user-btn" class="button green">Add User</button>
+        </div>
+
+        <!-- Page 2: User Details -->
+        <div id="user-details-page" class="content hidden">
+            <h1 class="title" id="user-details-title">User Details</h1>
+
+            <div class="user-details">
+                <img id="user-profile-pic" src="@Html.Raw(ViewBag.ProfilePic)" alt="User Profile Picture">
+                <div class="user-details-item">
+                    <label>User Name </label>
+                    <input type="text" id="details-username">
+                </div>
+                <div class="user-details-item">
+                    <label>User ID </label>
+                    <input type="text" id="details-userID">
+                </div>
+                <div class="user-details-item">
+                    <label>Full Name</label>
+                    <input type="text" id="details-full-name">
+                </div>
+                <div class="user-details-item">
+                    <label>Password</label>
+                    <input type="password" id="details-password">
+                </div>
+            </div>
+
+            <p>User Actions:</p>
+            <div class="button-grid">
+                <button class="button green save-changes-btn">Save Changes</button>
+                <button class="button red remove-user-btn">Remove User</button>
+                <button class="button orange">Stop Session</button>
+                <button class="button blue">Update Password</button>
+                <button class="button purple">View Activity</button>
+                <button class="button yellow">Manage Permissions</button>
+            </div>
+
+            <button id="back-to-users-button" class="button back">Back to Users</button>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="add-user-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Add New User</h3>
+            <form id="add-user-form" class="modal-form">
+                <input type="text" id="new-username" placeholder="Username" required>
+                <input type="text" id="new-full-name" placeholder="Full Name" required>
+                <input type="password" id="new-password" placeholder="Password" required>
+                <div class="checkbox-container">
+                    <label for="new-active">Is Active?</label>
+                    <input type="checkbox" id="new-active" checked>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="button green">Save</button>
+                    <button type="button" id="cancel-add-user-btn" class="button red">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Are you sure?</h3>
+            <p>Do you want to save the changes for this user?</p>
+            <div class="modal-buttons">
+                <button id="confirm-yes" class="button green">Yes</button>
+                <button id="confirm-no" class="button red">No</button>
+            </div>
+        </div>
+    </div>
+    <script src="~/js/ManageAccounts.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+﻿@model WebLogin.Models.UserModel
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/EditProfile.css" />
+    <title>MK2.1 - Edit Profile</title>
+</head>
+<body>
+    <header class="header">
+        <div class="logo"> MK2.1</div>
+        <div class="header-controls">
+            <a asp-action="#" asp-controller="Home" class="btn">catFish</a>
+            <a asp-action="Logout" asp-controller="Home" class="btn">LogOut</a>
+            <div class="theme-toggle" onclick="toggleTheme()">
+                <div class="toggle-switch"></div>
+                <div class="sun-icon">☀</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">Edit Profile @ViewBag.Username</h1>
+
+        <div class="profile-card">
+            <div class="profile-picture">
+                <div class="profile-circle" id="profileCircle" onclick="openProfileModal()">
+                    <img id="profileImage" class="profile-image "  src="@Html.Raw(ViewBag.ProfilePic)">
+                    
+                    <span id="profileInitial">U</span>
+                </div>
+            </div>
+
+            <form id="profileForm" asp-action = "UpdateProfile" asp-controller="Admin" method="post">
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-input" id="name" name="FullName" value="@ViewBag.FullName" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="email" name="Email" value="@ViewBag.Email" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" id="phone" name="Phone" value="@ViewBag.PhoneNumber" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Language</label>
+                    <select class="form-select" id="language" name="Language" readonly>
+                        <option value="english">English</option>
+                        <option value="spanish">Spanish</option>
+                        <option value="french">French</option>
+                        <option value="german">German</option>
+                        <option value="chinese">Chinese</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Country</label>
+                    <input type="text" class="form-input" id="country" name="Country" value="@ViewBag.Country" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Company</label>
+                    <input type="text" class="form-input" id="company" name="CompanyName" value="@ViewBag.CompanyName" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Bio</label>
+                    <textarea class="form-textarea" id="bio" name="Bio" readonly>@ViewBag.Bio</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Date Created</label>
+                    <input type="text" class="form-input" id="dateCreated" name="DateCreated" value="@ViewBag.DateCreated" readonly>
+                </div>
+
+                <div class="buttons">
+                    <button type="button" class="action-btn" id="editBtn" onclick="toggleEdit()">Edit</button>
+                    <button type="submit" class="action-btn hidden" id="saveBtn" onclick="saveProfile(event)">Save Changes</button>
+                    <a asp-controller="Home" asp-action="Continue" class="action-btn back-btn">Back</a>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Picture Modal -->
+    <div class="profile-modal" id="profileModal">
+        <div class="modal-content">
+            <h3 class="modal-title">Profile Picture</h3>
+
+            <div class="preview-circle" id="previewCircle">
+                <img id="previewImage" class="preview-image hidden" alt="Profile picture preview showing current or selected image" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/79d3281f-a6ed-4329-9e4b-079ae3e5845e.png">
+                <span id="previewInitial">U</span>
+            </div>
+
+            <!-- Camera view -->
+            <video id="video" class="hidden" autoplay playsinline></video>
+            <canvas id="canvas" class="hidden"></canvas>
+
+            <div class="modal-buttons">
+                <input type="file" id="fileInput" class="hidden" accept="image/*">
+
+                <button class="modal-btn" onclick="uploadFromFile()">Upload from File</button>
+                <button class="modal-btn" id="captureBtn" onclick="startCamera()">Capture Photo</button>
+                <button class="modal-btn danger" id="removeBtn" onclick="removePhoto()">Remove Photo</button>
+
+                <!-- Camera controls (hidden by default) -->
+                <div class="camera-controls hidden" id="cameraControls">
+
+                    <button class="modal-btn" onclick="takePhoto()">Take Photo</button>
+                    <button class="modal-btn secondary" onclick="stopCamera()">Cancel</button>
+                </div>
+
+                <form asp-action="SavePhoto" asp-controller="Admin" method="post">
+                    
+                    <input type="hidden" id="photoData" name="photoData" />
+                    <input type="hidden" name="username" value="@Model.Username" />
+
+                    <button type="submit" class="modal-btn" id="savePhotoBtn" onclick="preparePhotoForSave()">SaveDP</button>
+                </form>
+
+                <button class="modal-btn secondary" onclick="closeProfileModal()">Close</button>
+
+
+                <button class="modal-btn secondary" onclick="closeProfileModal()">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="~/js/EditProfile.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,173 @@
+const userListPage = document.getElementById('user-list-page');
+const userDetailsPage = document.getElementById('user-details-page');
+const userListBody = document.getElementById('user-list-body');
+const backToUsersButton = document.getElementById('back-to-users-button');
+const userDetailsTitle = document.getElementById('user-details-title');
+const profilePic = document.getElementById('user-profile-pic');
+const userIdInput = document.getElementById('details-userID');
+const usernameInput = document.getElementById('details-username');
+const fullNameInput = document.getElementById('details-full-name');
+const passwordInput = document.getElementById('details-password');
+const addUserButton = document.getElementById('add-user-btn');
+const saveChangesButton = document.querySelector('.save-changes-btn');
+const confirmModal = document.getElementById('confirm-modal');
+const confirmYesBtn = document.getElementById('confirm-yes');
+const confirmNoBtn = document.getElementById('confirm-no');
+
+// Add user modal elements
+const addUserModal = document.getElementById('add-user-modal');
+const addUserForm = document.getElementById('add-user-form');
+const cancelAddUserBtn = document.getElementById('cancel-add-user-btn');
+const newUsernameInput = document.getElementById('new-username');
+const newFullNameInput = document.getElementById('new-full-name');
+const newPasswordInput = document.getElementById('new-password');
+const newActiveCheckbox = document.getElementById('new-active');
+
+
+
+
+// Function to show a toast message
+function showToast(message, type = 'success') {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.style.backgroundColor = type === 'success' ? '#22c55e' : '#ef4444';
+    toast.classList.add('show');
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 3000);
+}
+
+function showUserList() {
+    userDetailsPage.classList.add('hidden');
+    userListPage.classList.remove('hidden');
+}
+
+function showUserDetails(user) {
+    userDetailsTitle.textContent = `User Details - ${user.username}`;
+
+    userIdInput.value = user.UserID ;
+    usernameInput.value = user.username;
+    fullNameInput.value = user.fullName;
+    passwordInput.value = user.password || "";
+
+    userListPage.classList.add('hidden');
+    userDetailsPage.classList.remove('hidden');
+}
+
+// Attach all event listeners at once
+document.addEventListener('DOMContentLoaded', () => {
+    // Event delegation for dynamically created buttons in the user table
+    userListBody.addEventListener('click', (event) => {
+        const target = event.target;
+        const id = parseInt(target.dataset.id);
+
+        if (target.classList.contains('edit-user')) {
+            const user = users.find(u => u.id === id);
+            if (user) {
+                showUserDetails(user);
+            }
+        } else if (target.classList.contains('remove-user')) {
+            users = users.filter(user => user.id !== id);
+            renderUserList();
+            showToast('User removed!', 'success');
+        }
+    });
+
+    // Other static button event listeners
+    document.querySelector('.remove-user-btn').addEventListener('click', () => {
+        showToast('User removed!', 'success');
+    });
+
+    backToUsersButton.addEventListener('click', () => {
+        showUserList();
+    });
+
+    addUserButton.addEventListener('click', () => {
+        addUserModal.style.display = 'flex';
+    });
+
+    cancelAddUserBtn.addEventListener('click', () => {
+        addUserModal.style.display = 'none';
+    });
+
+    // Handle Add User Form Submission
+    addUserForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newUser = {
+            id: Date.now(),
+            username: newUsernameInput.value,
+            fullName: newFullNameInput.value,
+            active: newActiveCheckbox.checked,
+            created: new Date().toISOString().slice(0, 10),
+            password: newPasswordInput.value
+        };
+        users.push(newUser);
+        addUserModal.style.display = 'none';
+        addUserForm.reset();
+        renderUserList();
+        showToast('New user added!', 'success');
+    });
+
+    // Show confirmation modal on Save Changes click
+    saveChangesButton.addEventListener('click', () => {
+        confirmModal.style.display = 'flex';
+    });
+
+    // Handle "Yes" click in modal
+    confirmYesBtn.addEventListener('click', () => {
+        confirmModal.style.display = 'none';
+        showToast('Changes saved!', 'success');
+    });
+
+    // Handle "No" click in modal
+    confirmNoBtn.addEventListener('click', () => {
+        confirmModal.style.display = 'none';
+    });
+
+    // Initial render
+    renderUserList();
+});
+
+let users = [];
+
+async function loadUsers() {
+    try {
+        const response = await fetch('/API/Admin/Users');
+
+        if (!response.ok) {
+            throw new Error('Failed to fetch users');
+        }
+        users = await response.json();
+        console.log("Fetched users:", users);
+        renderUserList();
+    } catch (err) {
+        console.error("Error fetching users:", err);
+    }
+}
+
+function renderUserList() {
+    userListBody.innerHTML = '';
+
+    users.forEach(user => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${user.userID}</td>
+            <td>${user.username}</td>
+            <td>${user.fullName}</td>
+            <td>${user.isActive ? 'Active' : 'Disabled'}</td>
+            <td>${new Date(user.dateCreated).toLocaleDateString()}</td>
+            <td>
+                <button class="button blue edit-user" data-id="${user.userID}">Edit</button>
+                <button class="button red remove-user" data-id="${user.userID}">Remove</button>
+            </td>
+        `;
+        userListBody.appendChild(row);
+    });
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadUsers();
+});
+
+            ########################
