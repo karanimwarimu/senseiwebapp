@@ -1,6 +1,7 @@
 services:
+  # SQL Server (private backend container)
   - name: db
-    type: web
+    type: private_service
     env: docker
     plan: free
     rootDir: .
@@ -9,7 +10,12 @@ services:
         value: Y
       - key: SA_PASSWORD
         value: Strong!Passw0rd
+    disk:
+      name: sqldata
+      mountPath: /var/opt/mssql
+      sizeGB: 1
 
+  # ASP.NET Web App (public web service)
   - name: webapp
     type: web
     env: docker
@@ -19,4 +25,4 @@ services:
       - key: ASPNETCORE_ENVIRONMENT
         value: Docker
       - key: ConnectionStrings__DefaultConnection
-        value: Server=tcp:db.onrender.com,1433;Database=AppDB;User Id=sa;Password=Strong!Passw0rd;TrustSe
+        value: Server=db.internal,1433;Database=AppDB;User Id=sa;Password=Strong!Passw0rd;TrustServerCertificate=True;
