@@ -1,0 +1,29 @@
+services:
+  - name: db
+    type: web
+    env: docker
+    plan: free
+    rootDir: .
+    dockerCommand: ""
+    envVars:
+      - key: ACCEPT_EULA
+        value: Y
+      - key: SA_PASSWORD
+        value: Strong!Passw0rd
+    disk:
+      name: sql_data
+      mountPath: /var/opt/mssql
+      sizeGB: 1
+
+  - name: webapp
+    type: web
+    env: docker
+    plan: free
+    rootDir: .
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Docker
+      - key: ConnectionStrings__DefaultConnection
+        value: Server=tcp:db.onrender.com,1433;Database=AppDB;User Id=sa;Password=Strong!Passw0rd;TrustServerCertificate=True;
+    startCommand: "dotnet WebLogin.dll"
+    autoDeploy: true
